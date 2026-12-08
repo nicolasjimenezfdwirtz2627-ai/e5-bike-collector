@@ -1,7 +1,8 @@
 -- Q8a. Own question of member A (individual)
 -- Question: Which stations rank highest by average bike occupancy percentage across the collected snapshots?
 -- Use: RANK() window function to rank stations by average occupancy percentage, handling ties properly. Table: station_status.
--- Comment: Query designed on the live production schema (station_status joined with stations); no live snapshots were available before the deadline due to time constraints, so the result set is empty.WITH station_avg AS (
+-- Comment: Query designed on the live production schema (station_status joined with stations); no live snapshots were available before the deadline due to time constraints, so the result set is empty
+WITH station_avg AS (
     SELECT
         st.station_id,
         s.name,

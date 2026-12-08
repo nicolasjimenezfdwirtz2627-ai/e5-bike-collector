@@ -45,7 +45,16 @@ Due to factors that were outside of both team members control, we were unable to
 
 ## 6. Analysis
 
-(One or two lines per question with the main result. The queries are in `sql/` and the results in `notebooks/E5_analysis.ipynb`.)
+1. All stations share the latest snapshot at 2026-04-12 23:55:00 UTC; four stations (Ciudad Vieja, Obelisco, Os Mallos, and Oza) are completely full at 100%, while stations like Mesoiro (33.33%) are around a third full.
+2. A Falperra (16.62%), Palexco (16.57%), Cuatro Camiños (16.52%), Agra do Orzán (15.86%), and Eirís (15.76%) are the top five stations most often empty; there are no ties in the top five, though if two stations tied in percentage, RANK() would assign them the same rank and skip the next position.
+3. The largest five-minute drops are 4 bikes at Paseo das Pontes (07:55–08:00 UTC, morning commute) and Elviña (17:15–17:20 UTC, afternoon rush), followed by 3-bike drops at Os Cantóns, Castrillón, and Labañou.
+4. Weekdays show a sharp morning drop in availability from 56.86% at midnight down to a rush-hour trough of 36.39% at 09:00 UTC, whereas weekends stay lower overnight (38.21% at 06:00 UTC) and recover steadily through the morning to 57.38% by 14:00 UTC.
+5. We were unable to resolve this query.
+6. The collector hasn't had a period of over 10 minutes where it wasn't able to store anything.
+7. No station was ever emptied.
+8.
+- A) Query designed on the live production schema (station_status joined with stations); no live snapshots were available before the deadline due to time constraints, so the result set is empty
+- B) Some stations are tied at an average docking capacity of 15.
 
 ## 7. Use of AI
 
