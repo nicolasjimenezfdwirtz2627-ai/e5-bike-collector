@@ -2,3 +2,5 @@
 -- Question: The periods when the collector stored nothing for more than ten minutes, with start, end and duration.
 -- Use: LAG. Table: sample_status.
 -- Comment: (replace this text with your interpretation of the result, in one or two sentences)
+SELECT LAG(last_reported) AS start_time, last_reported AS end_time, (end_time - start_time) AS duration,
+FROM sample_status WHERE (DATEPART(HOUR, duration) * 60) + DATEPART(MINUTE, duration) > 10
