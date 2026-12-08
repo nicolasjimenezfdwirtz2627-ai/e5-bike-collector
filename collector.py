@@ -6,6 +6,7 @@ from pathlib import Path
 import psycopg2
 from psycopg2.extras import execute_values
 import requests
+import pandas as pd
 
 USER_AGENT = "E5-BikeCollector/1.0"
 REQUEST_TIMEOUT = 15
@@ -113,6 +114,43 @@ def sync_stations(conn, station_info_url: str, logger: logging.Logger) -> int:
     logger.info("Synced %d stations into database.", len(rows))
     return len(rows)
 
+def collect(config, connection, logger):
+    import traceback
+
+    try:
+        url = fetch_json(config["gbfs_url"])["data"]["en"]["feeds"][5]["url"]
+        status = fetch_json(url)["data"]["stations"]
+        df_status = pd.json_normalize(status)
+        df_status["last_reported"] = pd.to_datetime(df_status["last_reported"], unit = "s", utc = True)
+
+        rows_received = len(df_status)
+        rows_updated = 0
+
+        for ind, row in df_status.iterrows():
+            rows = [
+                    (str(row["station_id"]),
+                    row["last_reported"],
+                    row["num_bikes_available"],
+                    row["num_docks_available"],
+                    row["is_renting"],
+                    row["is_returning"])
+                ]
+            query = ("INSERT INTO station_status (station_id, last_reported, num_bikes_available, num_docks_available, is_renting, is_returning)" +
+                "VALUES %s ON CONFLICT (station_id, last_reported) DO NOTHING")
+            try:
+                with connection.cursor() as cur:
+                    execute_values(cur, query, rows)
+                    rows_updated += 1
+            except Exception as e:
+                traceback.print_exc()
+                print(e)
+                logger.error(f"There has been an error inserting the row {rows}.")
+
+        logger.info(f"Succesfully saved {rows_updated} rows out of {rows_received} rows.")
+    except Exception as e:
+        traceback.print_exc()
+        print(e)
+        logger.error("There has been an error trying to get the data.")
 
 def main() -> None:
     logger = setup_logging()
@@ -131,6 +169,21 @@ def main() -> None:
 
     sync_stations(conn, feeds["station_information"], logger)
     logger.info("Start-up complete. Ready for collection rounds (Issue #6).")
+
+    collecting = True
+    start = time.time()
+    next_update = start + (60 * 60)
+    stop = start + (24 * 60 * 60)
+
+    while collecting:
+        if time.time() > next_update:
+            sync_stations(conn, feeds["station_information"], logger)
+            next_update = next_update + (60 * 60)
+        collect(config, conn, logger)
+        time.sleep(config["every_seconds"])
+        if time.time() > stop:
+            collecting = False
+
     conn.close()
 
 
