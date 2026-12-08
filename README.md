@@ -6,11 +6,11 @@ Project board: (link) · Merged pull requests: (link to the Pull requests tab wi
 
 ## 1. How to run
 
-(Steps to start PostgreSQL and the collector with Docker, and to run the notebooks. Someone who has never seen the project must be able to follow them.)
+To run the project, you will need to have Docker installed and the Docker Desktop running (Make it run by opening Docker Desktop). Once that's done, you can run the command `docker compose up -d` from a terminal and the program will start.
+
+If you want to test the behaviour of the collector script outside of a container, you can run it with the command `python collector.py`.
 
 ## 2. The feed
-
-Fill in this table and copy it to the README.
 
 | Field | File | Meaning | Stored in |
 |---|---|---|---|
@@ -35,11 +35,13 @@ Primary key of `station_status`: We chose the composite primary key (station_id,
 
 ## 4. Docker
 
-(How the collector runs in Docker, what happens after an error or a reboot, where the data and the log are.)
+The collector runs automatically in Docker after you start it. If it finds an error or a reboot, it starts again as quickly as it can, withouth losing it's progres.
+The data and logs live in the pgdata volume.
 
 ## 5. 24-hour check
 
-(The query that counts snapshots per hour, its result as a table, and the explanation of any hour with fewer rows than expected. The end of the log is in `logs/collector_sample.log`.)
+**!!!**
+Due to factors that were outside of both team members control, we were unable to leave the collector runing for 24 hours, and had to work with the sample data.
 
 ## 6. Analysis
 
@@ -47,7 +49,7 @@ Primary key of `station_status`: We chose the composite primary key (station_id,
 
 ## 7. Use of AI
 
-(Tools you used, for what, and how you checked the results.)
+AI tools were used to help with query structuring and revision, to develop the start up of the `collector.py` script, and to help select interesting queries for query 8.
 
 ## 8. Evidence
 
@@ -60,4 +62,4 @@ Primary key of `station_status`: We chose the composite primary key (station_id,
 | 24 hours of collection | Section 5 |
 | Idempotent load | [E5_analysis.ipynb](notebooks/E5_analysis.ipynb), section 1 |
 | Questions 1–8 | [sql/](sql/) · [E5_analysis.ipynb](notebooks/E5_analysis.ipynb), section 2 |
-| Collaboration | (link to the board) · (link to the merged pull requests) |
+| Collaboration | [Board](https://github.com/users/nicolasjimenezfdwirtz2627-ai/projects/3) · [Pull requests](https://github.com/nicolasjimenezfdwirtz2627-ai/e5-bike-collector/pulls?q=is%3Apr+state%3Aclosed) |
