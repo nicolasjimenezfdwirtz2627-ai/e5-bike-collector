@@ -31,7 +31,7 @@ Fill in this table and copy it to the README.
 
 ## 3. Tables
 
-(The tables of `schema.sql` and **why** you chose the primary key of `station_status`.)
+Primary key of `station_status`: We chose the composite primary key (station_id, last_reported) because each row represents the state of a specific station at a specific point in time (the timestamp reported by the GBFS feed). Using both columns guarantees uniqueness per station and snapshot, allowing INSERT ... ON CONFLICT (station_id, last_reported) DO NOTHING to safely ignore duplicate readings if the collector polls the API faster than the feed updates or restarts after an error.
 
 ## 4. Docker
 
