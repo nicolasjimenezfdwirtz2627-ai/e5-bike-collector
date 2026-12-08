@@ -10,7 +10,24 @@ Project board: (link) · Merged pull requests: (link to the Pull requests tab wi
 
 ## 2. The feed
 
-(From `notebooks/E5_explore_feed.ipynb`: the table of fields, number of stations, `ttl`.)
+Fill in this table and copy it to the README.
+
+| Field | File | Meaning | Stored in |
+|---|---|---|---|
+| `station_id` | both | Id of station | both |
+| `last_reported` | station_status | Last time data was updated | station_status |
+| `name` | station_information | Station name | stations |
+| `lat` | station_information | Station latitude | stations |
+| `lon` | station_information | Station longitude | stations |
+| `capacity` | station_information | Station capacity | stations |
+| `num_bikes_available` | station_status | Number of bikes available | station_status |
+| `num_docks_available` | station_status | Number of docks available | station_status |
+| `is_renting` | station_status | Whether or not you can take bikes from the station | station_status |
+| `is_returning` |station_status | Whether or not you can deposit bikes at the station | station_status |
+
+- Number of stations: 79
+- `ttl`: Time to live. Indicates how much time has to pass for the data to be considered outdated.
+- Anything surprising: All stations changing data within a minute.
 
 ## 3. Tables
 
